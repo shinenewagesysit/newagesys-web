@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    // Remote media currently lives on the existing NewAgeSys sites and Unsplash.
+    // Move files into /public when the new site goes live and drop these.
+    remotePatterns: [
+      { protocol: "https", hostname: "newagesyssolutions.com", pathname: "/wp-content/uploads/**" },
+      { protocol: "https", hostname: "newagesysindia.com", pathname: "/wp-content/uploads/**" },
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+    ],
   },
 };
 

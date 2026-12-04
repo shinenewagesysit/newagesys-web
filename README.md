@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NewAgeSys Solutions — homepage
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) · Tailwind CSS 4 · GSAP + ScrollTrigger · Lenis (sole smooth-scroll engine) · Three.js (AI section only).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (page is fully static)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| All copy, links, images | `src/content/site.ts` |
+| Brand tokens (colors, type, spacing) | `src/app/globals.css` (`@theme`) |
+| Sections, in page order | `src/components/sections/*` and `src/app/page.tsx` |
+| Shared scroll reveals | `src/components/RevealManager.tsx` |
+| Smooth scroll (Lenis ↔ ScrollTrigger) | `src/components/SmoothScroll.tsx` |
+| AI particle orb (Three.js shader) | `src/components/AIOrb.tsx` |
+| Footer dot-matrix wordmark | `src/components/DotWordmark.tsx` |
+| Icons | `scripts/build-icons.mjs` → `src/components/icon-data.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Before launch
 
-## Learn More
+- **Case studies** in `site.ts` are sample entries. Replace them with real, client-approved work.
+- **Award marks**: add `logo: "/awards/<file>.svg"` to each `AWARDS` item to swap the typographic plates for official logos.
+- **Media** is hotlinked from the current NewAgeSys sites and Unsplash. Copy the files into `/public`, update paths in `site.ts`, and trim `images.remotePatterns` in `next.config.ts`.
+- **Hero**: cycles real office stills. These have letterbox bars baked in, which `.letterbox-fix` hides. A dedicated hero video can replace them later.
+- Update the footer year in `src/components/sections/Footer.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
+## Motion and accessibility
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Every animation lives inside `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`. Under reduced motion, Lenis, the slideshow, the marquee, the orb and the dot hover all stand down, and content renders in its final state.
+- Split headings keep one unsplit, screen-reader string; the per-word spans are `aria-hidden`.
+- The orb and the wordmark canvases pause off screen and in hidden tabs, cap device pixel ratio, and clean up on unmount. A CSS glow stands in for the orb if WebGL is unavailable.

@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Brand tokens ───────────────────────────────────────────── */
+@theme {
+  --color-brand: #173baa;      /* primary */
+  --color-navy: #04154c;       /* secondary */
+  --color-accent: #1a47d0;     /* accent */
+  --color-abyss: #010a2a;      /* deepest navy, AI + footer */
+  --color-ice: #9db6ff;        /* light accent on dark */
+  --color-azure: #5b83ff;      /* hero accent word */
+  --color-paper: #f3f5fa;      /* light section surface */
+  --color-ink: #0a1433;        /* body text on light */
+  --color-mute: #5a6482;       /* secondary text on light */
+  --color-line: rgb(4 21 76 / 0.12);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    /* Native anchor jumps (no Lenis, reduced motion) clear the fixed 76px header. */
+    scroll-padding-top: 76px;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-ice);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Pointer devices at desktop width: hover-only reveals. Touch and small screens show the content statically. */
+@custom-variant can-hover (@media (hover: hover) and (min-width: 64rem));
+
+/* ── Lenis ──────────────────────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ── Layout primitives ──────────────────────────────────────── */
+@utility wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+@utility section-y {
+  padding-block: clamp(88px, 11vw, 160px);
+}
+@utility eyebrow {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility display {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* Office stills from the old site have ~7% letterbox bars baked in. */
+.letterbox-fix {
+  transform: scale(1.2);
+}
+
+/* Split words: mask + inner span that GSAP moves. */
+.split-line {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Hero intro: hide only when JS is present and motion is allowed.
+   A late CSS fallback guarantees the text shows even if the bundle fails. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-hero-intro] {
+    opacity: 0;
+    animation: intro-fallback 0s linear 3.5s forwards;
+  }
+  .js [data-hero-intro].is-ready {
+    animation: none;
+  }
+}
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ken Burns for hero slides */
+@keyframes kenburns {
+  from {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 9s linear both;
+}
+
+/* Logo marquee */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Rotating badge text */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .marquee-track,
+  .spin-slow {
+    animation: none !important;
+  }
+  .marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100% !important;
+  }
+  .marquee-dupe {
+    display: none !important;
+  }
+  .marquee {
+    mask-image: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
