@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import AIChatButton from "@/components/AIChatButton";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {"document.documentElement.classList.add('js')"}
         </Script>
         <SmoothScroll>{children}</SmoothScroll>
+        <AIChatButton />
       </body>
     </html>
   );

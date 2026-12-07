@@ -74,7 +74,7 @@ export default function Nav() {
           <nav aria-label="Primary" className="hidden flex-1 justify-center lg:flex">
             <ul className="flex items-center gap-8 text-[14px] font-medium">
               {NAV.map((n) => (
-                <li key={n.href}>
+                <li key={n.label}>
                   <a
                     href={n.href}
                     onClick={(e) => go(e, n.href)}
@@ -123,7 +123,7 @@ export default function Nav() {
           <nav aria-label="Mobile">
             <ul className="divide-y divide-white/10 border-y border-white/10">
               {NAV.map((n) => (
-                <li key={n.href}>
+                <li key={n.label}>
                   <a href={n.href} onClick={(e) => go(e, n.href)} className="flex items-center justify-between py-4 text-3xl font-light tracking-tight">
                     {n.label}
                     <Icon name="arrowRight" className="size-6 opacity-50" />

@@ -27,7 +27,8 @@ export const LINKS = {
 
 export const NAV = [
   { label: "About", href: "#about" },
-  { label: "Companies", href: "#companies" },
+  // The hero companies strip was removed in Figma; What We Do covers each company.
+  { label: "Companies", href: "#services" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "AI", href: "#ai" },
@@ -37,10 +38,10 @@ export const NAV = [
 
 /* 1 ─ Hero ─────────────────────────────────────────────────── */
 export const HERO = {
-  kicker: "NewAgeSys Group · Since 1994",
+  kicker: "NewAgeSys Solutions · Since 1994",
   title: ["Solving tomorrow’s", "problems,", "today."],
   accentWord: "today.",
-  lede: "Four specialist companies. One standard of excellence. For 30 years, empowering Fortune 1000 teams with the right people, technology, and services.",
+  lede: "For over 30 years, NewAgeSys has empowered Fortune 1000 companies with the right people, technology, and business solutions.",
   video: "/noid-2.mp4",
 };
 
@@ -74,7 +75,7 @@ export const DIVISIONS = [
 /* 2 ─ Recognition ──────────────────────────────────────────── */
 // Official marks, sized as in the design (width × height in px at desktop).
 export const AWARDS: { name: string; note: string; logo: { src: string; w: number; h: number } }[] = [
-  { name: "Deloitte", note: "Growth recognition", logo: { src: "/awards/deloitte.svg", w: 128, h: 24 } },
+  { name: "Deloitte Technology Fast 500", note: "Recognized for technology growth and innovation.", logo: { src: "/awards/deloitte.svg", w: 102, h: 30 } },
   { name: "Inc. 5000", note: "America’s fastest-growing private companies", logo: { src: "/awards/inc-5000.svg", w: 70, h: 48 } },
   { name: "USPAACC", note: "Fast 100 Asian American Businesses", logo: { src: "/awards/uspaacc.svg", w: 152, h: 24 } },
   { name: "NJBIZ", note: "Top Private Companies in New Jersey", logo: { src: "/awards/njbiz.svg", w: 78, h: 28 } },
@@ -140,7 +141,7 @@ export const CLIENT_LOGOS = [
 /* 5 ─ Who we are ───────────────────────────────────────────── */
 export const ABOUT = {
   statement:
-    "With a rich history spanning over 32 years, NewAgeSys has consistently delivered recruitment and consulting solutions to Fortune 1000 clients, driving business growth and success.",
+    "With a legacy spanning over three decades, NewAgeSys empowers leading enterprises and growing businesses with the right people, innovative technology, and specialized solutions to drive growth, foster innovation, and achieve lasting success.",
   body: "Headquartered in Princeton, New Jersey, we operate our India office from Infopark, Kochi, Kerala. Two offices, one team, working across time zones so our clients’ projects keep moving around the clock.",
   stats: [
     { value: "32+", label: "Years in business" },
@@ -207,10 +208,10 @@ export const AI = {
   cta: "Explore a project with our AI team",
   href: LINKS.aiService,
   capabilities: [
-    { icon: "cpu", title: "Custom ML models", body: "Forecasting, scoring and classification trained on your own data." },
-    { icon: "magic", title: "Generative AI", body: "Assistants, search and content tools grounded in your knowledge." },
-    { icon: "chat", title: "Chatbots", body: "Customer and employee bots that resolve, not just respond." },
-    { icon: "widget", title: "Smart automation", body: "Document, workflow and back-office automation that scales." },
+    { icon: { src: "/ai/custom-ml.svg", w: 50 }, title: "Custom ML models", body: "Forecasting, scoring and classification trained on your own data." },
+    { icon: { src: "/ai/generative-ai.svg", w: 53 }, title: "Generative AI", body: "Assistants, search and content tools grounded in your knowledge." },
+    { icon: { src: "/ai/chatbots.svg", w: 50 }, title: "Chatbots", body: "Customer and employee bots that resolve, not just respond." },
+    { icon: { src: "/ai/automation.svg", w: 50 }, title: "Smart automation", body: "Document, workflow and back-office automation that scales." },
   ],
 } as const;
 

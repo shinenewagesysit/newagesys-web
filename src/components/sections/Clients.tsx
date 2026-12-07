@@ -27,13 +27,13 @@ function LogoRow({ dupe = false }: { dupe?: boolean }) {
 
 export default function Clients() {
   return (
-    <section aria-labelledby="clients-title" className="bg-white py-24 md:pb-[76px] md:pt-32">
-      <div className="wrap grid gap-6 md:grid-cols-12 md:items-end">
-        <p className="eyebrow text-accent md:col-span-3" data-reveal>Clients</p>
+    <section aria-labelledby="clients-title" className="bg-white py-24 md:pb-10 md:pt-32">
+      <div className="wrap flex flex-col items-center gap-6 text-center">
+        <p className="eyebrow text-accent" data-reveal>Clients</p>
         <h2
           id="clients-title"
           data-reveal
-          className="text-[clamp(26px,2.8vw,40px)] font-light leading-[1.15] tracking-[-0.025em] text-navy md:col-span-9"
+          className="text-[clamp(26px,2.8vw,40px)] font-light leading-[1.15] tracking-[-0.025em] text-navy"
         >
           Trusted by Fortune 1000 teams across pharma, life sciences, aerospace, telecom and government.
         </h2>

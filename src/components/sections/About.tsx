@@ -43,7 +43,7 @@ export default function About() {
           <span className="sr-only">{ABOUT.statement}</span>
           <span aria-hidden="true">
             {words.map((w, i) => (
-              <span key={i} data-lit className={/32|Fortune|1000/.test(w) ? "text-ice" : undefined}>
+              <span key={i} data-lit className={/^(three|decades,)$/.test(w) ? "text-ice" : undefined}>
                 {w}
                 {i < words.length - 1 ? " " : ""}
               </span>

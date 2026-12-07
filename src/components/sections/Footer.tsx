@@ -100,7 +100,7 @@ export default function Footer() {
           <DotWordmark className="aspect-[1452/240]" />
         </div>
 
-        <div className="wrap relative flex flex-col gap-4 border-t border-white/10 py-7 text-[13px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div data-footer-bar className="wrap relative flex flex-col gap-4 border-t border-white/10 py-7 text-[13px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {YEAR} NewAgeSys Solutions (P) Ltd. All rights reserved.</p>
           <button
             type="button"

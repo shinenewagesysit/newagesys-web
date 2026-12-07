@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { AI } from "@/content/site";
 import AIOrb from "../AIOrb";
 import ArrowLink from "../ArrowLink";
-import Icon from "../Icon";
+import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export default function AISection() {
@@ -89,7 +89,7 @@ export default function AISection() {
         <ul className="mt-24 grid w-full gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-left sm:grid-cols-2 lg:mt-32 lg:grid-cols-4">
           {AI.capabilities.map((c) => (
             <li key={c.title} data-reveal className="bg-abyss/90 p-7 backdrop-blur-sm transition-colors duration-500 hover:bg-navy/80">
-              <Icon name={c.icon} className="size-7 text-ice" />
+              <Image src={c.icon.src} alt="" width={c.icon.w} height={50} unoptimized className="h-[50px] w-auto" />
               <h3 className="mt-10 text-[19px] font-medium tracking-[-0.015em]">{c.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-white/60">{c.body}</p>
             </li>
