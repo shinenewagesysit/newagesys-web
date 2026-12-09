@@ -15,25 +15,23 @@ const unsplash = (id: string) =>
 export const OFFICE = Array.from({ length: 10 }, (_, i) => `${WP}/2020/11/${i + 1}.png`);
 
 export const LINKS = {
-  about: "https://newagesyssolutions.com/life-newagesys/",
-  careers: "https://newagesyssolutions.com/careers-newagesys/",
+  about: "/about-us",
+  careers: "/career",
   blog: "https://newagesyssolutions.com/blog/",
-  contact: "https://newagesyssolutions.com/contact-us/",
+  contact: "/contact",
   gallery: "https://newagesyssolutions.com/gallery/",
   glassdoor: "https://newagesyssolutions.com/reviews-glassdoor/",
   aiService: "https://newagesysit.com/",
-  caseStudies: "https://newagesysit.com/",
+  caseStudies: "/case-study",
 };
 
 export const NAV = [
-  { label: "About", href: "#about" },
-  // The hero companies strip was removed in Figma; What We Do covers each company.
-  { label: "Companies", href: "#services" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "AI", href: "#ai" },
-  { label: "Careers", href: "#life" },
-  { label: "Insights", href: "#insights" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Services", href: "/services" },
+  { label: "Career", href: "/career" },
+  { label: "Case Study", href: "/case-study" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* 1 ─ Hero ─────────────────────────────────────────────────── */

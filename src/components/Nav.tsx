@@ -1,35 +1,39 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icon from "./Icon";
 import { NAV, LINKS, DIVISIONS } from "@/content/site";
-import { getLenis, scrollToHash, NAV_HEIGHT } from "./SmoothScroll";
+import { getLenis, NAV_HEIGHT } from "./SmoothScroll";
 
 export default function Nav() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
-  // The header stays pinned to the top. It is transparent over the hero and turns
-  // solid the moment the hero's bottom edge passes under it.
   useEffect(() => {
-    const hero = document.getElementById("top");
-    const onScroll = () => {
-      const heroBottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight;
-      setSolid(heroBottom <= NAV_HEIGHT);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+    if (isHome) {
+      const hero = document.getElementById("top");
+      const onScroll = () => {
+        const heroBottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight;
+        setSolid(heroBottom <= NAV_HEIGHT);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      };
+    } else {
+      setSolid(true);
+    }
+  }, [isHome]);
 
-  // Mobile menu: lock scroll, focus first link, close on Escape.
   useEffect(() => {
     if (!open) return;
     getLenis()?.stop();
@@ -49,13 +53,6 @@ export default function Nav() {
     };
   }, [open]);
 
-  const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith("#")) return;
-    e.preventDefault();
-    setOpen(false);
-    requestAnimationFrame(() => scrollToHash(href));
-  };
-
   const onDark = !solid;
 
   return (
@@ -67,23 +64,31 @@ export default function Nav() {
         }`}
       >
         <div className="wrap flex h-[76px] items-center justify-between gap-6">
-          <a href="#top" onClick={(e) => go(e, "#top")} className="flex shrink-0 items-center" aria-label="NewAgeSys, back to top">
+          <a href="/" className="flex shrink-0 items-center" aria-label="NewAgeSys, go to homepage">
             <Logo className="h-6 w-auto lg:h-[30px]" />
           </a>
 
           <nav aria-label="Primary" className="hidden flex-1 justify-center lg:flex">
             <ul className="flex items-center gap-8 text-[14px] font-medium">
-              {NAV.map((n) => (
-                <li key={n.label}>
-                  <a
-                    href={n.href}
-                    onClick={(e) => go(e, n.href)}
-                    className={`relative block py-2 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-out-expo hover:after:origin-left hover:after:scale-x-100`}
-                  >
-                    {n.label}
-                  </a>
-                </li>
-              ))}
+              {NAV.map((n) => {
+                const isActive = pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href));
+                return (
+                  <li key={n.label}>
+                    <a
+                      href={n.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`relative block py-2 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:bg-current after:transition-transform after:duration-500 after:ease-out-expo ${
+                        isActive
+                          ? "after:origin-left after:scale-x-100"
+                          : "after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100"
+                      }`}
+                    >
+                      {n.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -122,14 +127,22 @@ export default function Nav() {
         <div className="wrap flex min-h-full flex-col justify-between gap-12 pb-10">
           <nav aria-label="Mobile">
             <ul className="divide-y divide-white/10 border-y border-white/10">
-              {NAV.map((n) => (
-                <li key={n.label}>
-                  <a href={n.href} onClick={(e) => go(e, n.href)} className="flex items-center justify-between py-4 text-3xl font-light tracking-tight">
-                    {n.label}
-                    <Icon name="arrowRight" className="size-6 opacity-50" />
-                  </a>
-                </li>
-              ))}
+              {NAV.map((n) => {
+                const isActive = pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href));
+                return (
+                  <li key={n.label}>
+                    <a
+                      href={n.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex items-center justify-between py-4 text-3xl font-light tracking-tight ${isActive ? "text-ice" : ""}`}
+                    >
+                      {n.label}
+                      <Icon name="arrowRight" className="size-6 opacity-50" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
           <div>
