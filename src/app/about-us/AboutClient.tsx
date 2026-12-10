@@ -46,6 +46,7 @@ const EVENT_IMAGES = [
 export default function AboutClient() {
   const rootRef = useRef<HTMLDivElement>(null);
   const heroImgRef = useRef<HTMLDivElement>(null);
+  const eventsBgRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -77,7 +78,19 @@ export default function AboutClient() {
           },
         });
 
-        /* ── 3. Story section slides up from hero ─────────── */
+        /* ── 3. Events section background parallax ────────── */
+        gsap.to(eventsBgRef.current, {
+          yPercent: 25,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#events",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        /* ── 4. Story section slides up from hero ─────────── */
         gsap.fromTo(
           "[data-story-section]",
           { y: 60, autoAlpha: 0 },
@@ -229,8 +242,15 @@ export default function AboutClient() {
         </section>
 
         {/* ── Vision & Mission ──────────────────────────────── */}
-        <section aria-labelledby="vision-title" className="bg-abyss">
-          <div className="wrap section-y">
+        <section aria-labelledby="vision-title" className="bg-abyss relative overflow-hidden">
+          <Image
+            src="/vision-mission-bg.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-90 pointer-events-none"
+          />
+          <div className="relative wrap section-y">
             <div className="grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-2">
               <div className="bg-white p-8 md:p-12" data-reveal>
                 <p className="eyebrow text-accent">Our Vision</p>
@@ -289,12 +309,27 @@ export default function AboutClient() {
         <section
           id="events"
           aria-labelledby="events-title"
-          className="relative z-20 bg-black text-white"
+          className="relative z-20 overflow-hidden bg-black text-white"
         >
+          {/* Parallax background image */}
+          <div
+            ref={eventsBgRef}
+            className="pointer-events-none absolute inset-0 will-change-transform"
+            style={{ top: "-20%", bottom: "-20%" }}
+          >
+            <Image
+              src="/gradient_bg.png"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center opacity-90"
+            />
+          </div>
+
           {/* Top reveal: fade-in gradient from black */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black to-transparent z-10" />
 
-          <div className="wrap section-y">
+          <div className="relative wrap section-y">
             {/* Header */}
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
               <div className="lg:col-span-6">

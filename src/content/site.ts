@@ -31,7 +31,6 @@ export const NAV = [
   { label: "Career", href: "/career" },
   { label: "Case Study", href: "/case-study" },
   { label: "Testimonials", href: "/testimonials" },
-  { label: "Contact", href: "/contact" },
 ];
 
 /* 1 ─ Hero ─────────────────────────────────────────────────── */

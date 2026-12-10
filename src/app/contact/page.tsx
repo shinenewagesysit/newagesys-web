@@ -57,15 +57,15 @@ export default function ContactPage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center mix-blend-multiply opacity-30"
+          className="object-cover object-center mix-blend-multiply opacity-60"
         />
-        <div className="pointer-events-none absolute inset-0 bg-navy/60" />
+        <div className="pointer-events-none absolute inset-0 bg-navy/40" />
 
         <div className="wrap relative section-y">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-[100px] lg:items-start">
+          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
 
             {/* Left: copy + trust signals */}
-            <div className="lg:col-span-5" data-reveal>
+            <div className="lg:flex-1" data-reveal>
               <p className="eyebrow text-ice/70">Contact</p>
               <h1
                 className="mt-5 text-[clamp(44px,6.5vw,96px)] font-light leading-[1.0] tracking-[-0.04em]"
@@ -92,7 +92,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right: form (directly on navy, no card) */}
-            <div className="lg:col-span-7" data-reveal>
+            <div className="w-full lg:w-[560px] lg:shrink-0" data-reveal>
               <ContactForm />
               <p className="mt-4 text-[13px] text-white/50 pl-1">
                 We reply within one business day.
