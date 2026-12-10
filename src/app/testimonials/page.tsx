@@ -3,6 +3,7 @@ import Image from "next/image";
 import PageShell from "@/components/PageShell";
 import ArrowLink from "@/components/ArrowLink";
 import Icon from "@/components/Icon";
+import SocialFollow from "@/components/SocialFollow";
 
 export const metadata: Metadata = {
   title: "Client Stories — NewAgeSys Solutions",
@@ -323,50 +324,7 @@ export default function TestimonialsPage() {
         </div>
       </section>
 
-      {/* ── Other divisions ───────────────────────────────── */}
-      <section aria-labelledby="divisions-title" className="bg-white border-t border-line">
-        <div className="wrap section-y">
-          <div data-reveal className="max-w-xl">
-            <p className="eyebrow text-accent">Our Companies</p>
-            <h2
-              id="divisions-title"
-              className="mt-4 text-[clamp(26px,3vw,40px)] font-light leading-[1.15] tracking-[-0.03em] text-navy"
-            >
-              More client stories coming soon.
-            </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-mute">
-              Client stories from each of our business divisions will be published here as they are verified and approved.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              { name: "NewAgeSys Clinical", desc: "Testimonials from pharma sponsors, biotech firms, and clinical-trial teams served by NewAgeSys Clinical.", href: "https://newageclinical.com/" },
-              { name: "NewAgeSys Systems", desc: "Testimonials from federal and state facility clients served by NewAgeSys Systems.", href: "https://www.newagesystems.com/" },
-              { name: "NAS Recruitment", desc: "Testimonials from Fortune 1000 companies and candidates placed through NewAgeSys's recruiting division.", href: "https://www.newagesys.com/" },
-            ].map((d) => (
-              <div key={d.name} data-reveal className="rounded-2xl border border-dashed border-line p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-[16px] font-medium text-navy">{d.name}</h3>
-                  <span className="shrink-0 rounded-full bg-paper px-3 py-1 text-[11px] uppercase tracking-wider text-mute">
-                    Soon
-                  </span>
-                </div>
-                <p className="mt-3 text-[14px] leading-relaxed text-mute">{d.desc}</p>
-                <a
-                  href={d.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent transition-colors hover:text-navy"
-                >
-                  Visit site
-                  <Icon name="arrowUpRight" className="size-3.5" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SocialFollow />
 
     </PageShell>
   );
